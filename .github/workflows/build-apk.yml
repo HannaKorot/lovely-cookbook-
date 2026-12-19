@@ -6,11 +6,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Generate yarn.lock if missing
+        run: |
+          if [ ! -f yarn.lock ]; then
+            corepack enable || true
+            yarn install --mode=skip-build || true
+            if [ -f yarn.lock ]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add yarn.lock
+              git commit -m "Add yarn.lock for EAS build"
+              git push
+            fi
+          fi
       - name: Install EAS CLI
         run: npm install -g eas-cli@latest
       - name: Build Android APK
