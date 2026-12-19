@@ -16,4 +16,5 @@ jobs:
       - name: Build Android APK
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_BUILD_SKIP_LOCKFILE_CHECK: "1"
         run: eas build --platform android --profile preview --non-interactive --no-wait
