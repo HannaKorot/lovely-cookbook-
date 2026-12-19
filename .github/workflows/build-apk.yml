@@ -13,23 +13,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Generate yarn.lock if missing
+
+      - name: Generate package-lock.json if missing
         run: |
-          if [ ! -f yarn.lock ]; then
-            corepack enable || true
-            yarn install --mode=skip-build || true
-            if [ -f yarn.lock ]; then
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git add yarn.lock
-              git commit -m "Add yarn.lock for EAS build"
-              git push
-            fi
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --no-audit --no-fund
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "Add package-lock.json for EAS build"
+            git push
           fi
+
       - name: Install EAS CLI
         run: npm install -g eas-cli@latest
+
       - name: Build Android APK
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EAS_BUILD_SKIP_LOCKFILE_CHECK: "1"
         run: eas build --platform android --profile preview --non-interactive --no-wait
