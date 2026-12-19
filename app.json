@@ -1,7 +1,9 @@
 {
   "expo": {
     "name": "lovely-cookbook-",
-    "slug": "snack-289074ba-31c9-4830-8057-4a71e628f5c4",
+    "slug": "snack-289074ba-31c9-4830-8057-4a71e628f5c4", 
+    "owner": "hannakors-team",
+
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
